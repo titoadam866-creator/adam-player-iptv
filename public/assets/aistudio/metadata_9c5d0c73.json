@@ -1,0 +1,6 @@
+{
+  "name": "ريد بلاير",
+  "description": "مشغل IPTV متكامل للبث المباشر والأفلام والمسلسلات والأنمي مع دليل البرامج ومركز المباريات المباشرة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

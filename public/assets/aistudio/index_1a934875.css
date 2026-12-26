@@ -1,0 +1,129 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --rp-navy: #070A1C;
+    --rp-purple: #1D1250;
+    --rp-deep-blue: #071B2A;
+    --rp-panel: #121736;
+    --rp-panel-elevated: #171D44;
+    --rp-accent: #3D7BFF;
+    --rp-gold: #C9A24B;
+    --rp-gold-bright: #E8B94B;
+    --rp-border-gold: rgba(201, 162, 75, 0.34);
+    --rp-border-subtle: rgba(148, 163, 224, 0.14);
+    --font-display: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+    --font-body: 'IBM Plex Sans Arabic', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    font-family: var(--font-body);
+    background-color: var(--rp-navy);
+    color: #F1F5FF;
+  }
+
+  body {
+    background-image: linear-gradient(135deg, #070A1C 0%, #1D1250 52%, #071B2A 100%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* 3D Perspective Cards */
+.perspective-stage {
+  perspective: 1400px;
+}
+
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease, box-shadow 200ms ease;
+}
+
+.tilt-card-left {
+  transform: rotateY(-12deg);
+}
+
+.tilt-card-right {
+  transform: rotateY(12deg);
+}
+
+.tilt-card:hover,
+.tilt-card:focus-visible {
+  transform: rotateY(0deg) scale(1.035);
+  border-color: #3D7BFF;
+  box-shadow: 0 22px 48px rgba(7, 10, 28, 0.72), 0 0 0 1px rgba(61, 123, 255, 0.55);
+  z-index: 10;
+}
+
+@media (max-width: 900px) {
+  .tilt-card-left,
+  .tilt-card-right {
+    transform: none;
+  }
+  .tilt-card:hover,
+  .tilt-card:focus-visible {
+    transform: scale(1.02);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt-card,
+  .tilt-card-left,
+  .tilt-card-right {
+    transition: none;
+    transform: none;
+  }
+  .tilt-card:hover,
+  .tilt-card:focus-visible {
+    transform: none;
+  }
+}
+
+/* Subtle custom scrollbars for dark navy surfaces */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(7, 10, 28, 0.4);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 162, 75, 0.32);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 162, 75, 0.55);
+}
+
+.home-panorama {
+  position: relative;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  height: clamp(170px, 30vw, 380px);
+}
+.home-panorama img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.home-panorama::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, #070A1C 0%, transparent 28%, transparent 72%, #070A1C 100%),
+    linear-gradient(to right, rgba(29, 18, 80, 0.7), transparent 14%, transparent 86%, rgba(7, 27, 42, 0.7));
+}
