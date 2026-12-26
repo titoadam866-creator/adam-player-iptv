@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.adam_player_iptv.twa",
+        "sha256_cert_fingerprints": ["F7:05:D2:F3:95:0D:DD:6C:00:DB:7A:07:EE:0C:0C:57:39:80:85:2B:1F:92:FA:15:AE:0A:2A:E1:52:24:EA:E3"]
+      }
+    }]
